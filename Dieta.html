@@ -122,9 +122,7 @@
 
 <body>
   <div class="container">
-    <a href="Rutina.html" class="enlace-limpio">
-      <h1>🍽 Dieta personalizada de #name# + 📊 Progreso</h1>
-    </a>
+    <div style="display:flex;align-items:center;justify-content:space-between;"><a href="Rutina.html" class="enlace-limpio" style="font-size:30px;">&#129092;</a><h1>🍽 Dieta - #name# + 📊</h1></div>
     <form id="form">
       <select class="g0" id="sexo" onchange="seleccionarOpcion(this.value)" title="Sexo">
         <option value="hombre">Hombre</option>
@@ -216,7 +214,7 @@
     seleccionarOpcion(sexoEl.value);
 
     window.onload = function() {
-      addOptionTipoD();;
+      addOptionTipoD();
       onloadCache();
     }
 

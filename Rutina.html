@@ -546,7 +546,10 @@
 
   <header>
     <div class="kicker">Rutina GYM</div>
-    <a href="Dieta.html?name=Default" class="enlace-limpio"><h1>Empuje,<span> Tirón y Piernas</span> + Dieta</h1></a>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <h1>Empuje,<span> Tirón y Piernas </span>- #name#</h1>
+      <a href="Dieta.html" class="enlace-limpio" style="font-size:30px;">&#129094;</a>
+    </div>
   </header>
   <center><h1 id="hora" style="font-size: 78px; margin: 10px 0;"></h1></center>
   <center><h1 id="crono" style="display: none;font-size: 18px; margin: 10px 0;" ></h1></center>
@@ -798,66 +801,31 @@
   let chart={};
   var CIRC = 2 * Math.PI * 110;
   var crono,tiempo,estadoEl,anillo,tarjeta;
+  var allItems = [];
 
   var boton = iniciarBotonArriba({ umbral: 50, etiqueta: "&uarr;" });
   boton.mostrar(); 
 
-  var DATA = [
-    {
-      id: "torso",
-      title: "Torso en Smith",
-      items: [
-        { id: "t-press-inclinado",  name: "Press inclinado Smith",       equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-press-militar",    name: "Press militar Smith",         equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-press-plano",      name: "Press plano Smith",           equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-elev-laterales",   name: "Elevaciones laterales",       equip: "Mancuerna", series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" },
-        { id: "t-apertura-maq",     name: "Apertura en máquina",         equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "t-apertura-trasera", name: "Apertura trasera máquina",    equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "t-ext-triceps",      name: "Extensiones tríceps polea",   equip: "Polea",     series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "t-curl-polea",       name: "Curl de bíceps polea",        equip: "Polea",     series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
-      ]
-    },
-    {
-      id: "cuadriceps",
-      title: "Cuádriceps",
-      items: [
-        { id: "c-aductores",        name: "Aductores",                   equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 60 s" },
-        { id: "c-sentadilla-hack",  name: "Sentadilla Hack",             equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "c-prensa-inc",       name: "Prensa Inclinada",            equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "c-pendulo",          name: "Péndulo",                     equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 2 min" },
-        { id: "c-extensiones-cuadr",name: "Extensiones de cuádriceps",   equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
-      ]
-    },
-    {
-      id: "espalda",
-      title: "Espalda y bíceps",
-      items: [
-        { id: "e-dominadas",       name: "Dominadas",                     equip: "Peso corporal", series: "4 series", reps: "6–10 reps",  rir: "RIR 2", rest: "Descanso 3 min", note: "lastre" },
-        { id: "e-jalon",           name: "Jalón al pecho",                equip: "Polea",         series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 2 min" },
-        { id: "e-remo-sentado",    name: "Remo sentado en polea",         equip: "Polea",         series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 2 min" },
-        { id: "e-pullover",        name: "Pullover polea alta",           equip: "Polea",         series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" },
-        { id: "e-polea-unilateral",name: "Polea alta unilateral",         equip: "Polea",         series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "e-remo-t",          name: "Remo T en máquina",             equip: "Máquina",       series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "e-curl-mancuernas", name: "Curl de bíceps con mancuernas", equip: "Mancuerna",     series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "e-triceps-copa",    name: "Tríceps copa a una mancuerna",  equip: "Mancuerna",     series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
-      ]
-    },
-        {
-      id: "gluteos",
-      title: "Glúteos e Isquios",
-      items: [
-        { id: "g-sentadilla",       name: "Sentadilla Smith",            equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "g-sentadilla-bul",   name: "Sentadilla búlgara Smith",    equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "g-hip-thrust",       name: "Hip Thrust",                  equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 90 s" },
-        { id: "g-peso-muerto-ru",   name: "Peso Muerto Rumano",          equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "g-curl-femoral",     name: "Curl femoral",                equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "g-gluteos",          name: "Glúteos",                     equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" }
-      ]
-    },
-  ];
+  var datos = localStorage.getItem("dietaDatos");
+  let name = "Default";
+  if (datos) {
+    datos = JSON.parse(datos);
+    name = datos.name;
+  } else {
+    datos = {};
+  }
+  const params = new URLSearchParams(location.search);
+  name = params.get("name")?.trim() || name;
 
+  const script = document.createElement('script');
+  script.src = `./data/${name}.js`;
+  script.async = false;
+  document.head.appendChild(script);
 
+  datos["name"] = name;
+  localStorage.setItem("dietaDatos", JSON.stringify(datos));
 
+  document.querySelector('h1').textContent = document.querySelector('h1').textContent.replace("#name#", name);
 
   /* ---------- almacenamiento ---------- */
   function readStore() {
@@ -913,57 +881,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1400);
   }
-
-  /* ---------- construcción de tarjetas ---------- */
-  var allItems = [];
-
-  DATA.forEach(function (group) {
-    var host = document.getElementById("cards-" + group.id);
-
-    group.items.forEach(function (it) {
-      allItems.push(it);
-
-      var card = document.createElement("article");
-      card.className = "card";
-      card.dataset.id = it.id;
-
-      var opts = '';
-      for (var w = MAX; w >= MIN; w -= STEP) {
-        opts += '<option value="' + w + '">' + w + " kg</option>";
-      }
-      opts += '<option value="">—</option>';
-      card.innerHTML =
-        '<div class="card-top">' +
-          '<span class="pill">' + it.equip + "</span>" +
-          '<h2>' + it.name + '</h2>' +
-          '<span class="saved"><i></i>guardado</span>' +
-        "</div>" +
-        '<div class="head">' +
-          '<img class="thumb" alt="' + it.name + '"' +
-            ' src="img/' + it.id + '.png" data-base="img/' + it.id + '" data-try="0" loading="lazy">' +
-        "</div>" +
-        '<div class="meta">' +
-          "<span><b>" + it.series + "</b></span>" +
-          "<span>" + it.reps + "</span>" +
-          "<span>" + it.rir + "</span>" +
-          "<span id='descanso' data-id='" + it.id + "'>" + it.rest + "</span>" +
-        "</div>" +
-        '<div class="weight">' +
-          '<button class="step" type="button" data-act="minus" aria-label="Bajar 5 kg">−</button>' +
-          '<div class="select-wrap">' +
-            '<select aria-label="Peso de ' + it.name + '" data-id="' + it.id + '">' + opts + "</select>" +
-          "</div>" +
-          '<button class="step" type="button" data-act="plus" aria-label="Subir 5 kg">+</button>' +
-        "</div>" +
-        '<div class="bar"><i></i></div>' +
-        '<div class="scale"><span>' + MIN + " kg</span><span>" + (it.note ? it.note : "máx. " + MAX + " kg") + "</span><span>" + MAX + " kg</span></div>" +
-        '<section id="tarjeta' + it.id + '" style="display: none;"></section>' +
-        '<canvas id="' + it.id + '"></canvas>' +
-        '<button class="ghost" id="resetHistory" data-id="' + it.id + '">Borrar historico de pesos</button>';
-      host.appendChild(card);
-      drawChart(it.name , it.id);
-    });
-  });
 
   /* ---------- pintar estado ---------- */
   function paintCard(card, value) {
@@ -1238,7 +1155,58 @@
       });
   }
 
-  paintAll();
+  window.onload = function() {
+      /* ---------- construcción de tarjetas ---------- */
+      DATA.forEach(function (group) {
+        var host = document.getElementById("cards-" + group.id);
+
+        group.items.forEach(function (it) {
+          allItems.push(it);
+
+          var card = document.createElement("article");
+          card.className = "card";
+          card.dataset.id = it.id;
+
+          var opts = '';
+          for (var w = MAX; w >= MIN; w -= STEP) {
+            opts += '<option value="' + w + '">' + w + " kg</option>";
+          }
+          opts += '<option value="">—</option>';
+          card.innerHTML =
+            '<div class="card-top">' +
+              '<span class="pill">' + it.equip + "</span>" +
+              '<h2>' + it.name + '</h2>' +
+              '<span class="saved"><i></i>guardado</span>' +
+            "</div>" +
+            '<div class="head">' +
+              '<img class="thumb" alt="' + it.name + '"' +
+                ' src="img/' + it.id + '.png" data-base="img/' + it.id + '" data-try="0" loading="lazy">' +
+            "</div>" +
+            '<div class="meta">' +
+              "<span><b>" + it.series + "</b></span>" +
+              "<span>" + it.reps + "</span>" +
+              "<span>" + it.rir + "</span>" +
+              "<span id='descanso' data-id='" + it.id + "'>" + it.rest + "</span>" +
+            "</div>" +
+            '<div class="weight">' +
+              '<button class="step" type="button" data-act="minus" aria-label="Bajar 5 kg">−</button>' +
+              '<div class="select-wrap">' +
+                '<select aria-label="Peso de ' + it.name + '" data-id="' + it.id + '">' + opts + "</select>" +
+              "</div>" +
+              '<button class="step" type="button" data-act="plus" aria-label="Subir 5 kg">+</button>' +
+            "</div>" +
+            '<div class="bar"><i></i></div>' +
+            '<div class="scale"><span>' + MIN + " kg</span><span>" + (it.note ? it.note : "máx. " + MAX + " kg") + "</span><span>" + MAX + " kg</span></div>" +
+            '<section id="tarjeta' + it.id + '" style="display: none;"></section>' +
+            '<canvas id="' + it.id + '"></canvas>' +
+            '<button class="ghost" id="resetHistory" data-id="' + it.id + '">Borrar historico de pesos</button>';
+          host.appendChild(card);
+          drawChart(it.name , it.id);
+        });
+      });
+      paintAll();
+  }
+  
 })();
 
 </script>

@@ -7,7 +7,6 @@
   <title>Dieta y Macros Dinámicos</title>
   <script src="js/chart.js"></script>
   <script src="js/scroll-top.js"></script>
-  <script src="js/importExport.js"></script>
   <style>
       :root {
         --bg: #08131c;
@@ -91,6 +90,9 @@
 
     .btn-loader {
       position: relative;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
       padding: 10px 20px;
       font-size: 16px;
       display: flex;
@@ -118,6 +120,21 @@
       background-color: transparent;
       color: inherit; /* Hereda el color del texto normal */
     }
+
+    .ghost {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .ghost:hover { color: #ff9b9b; border-color: #5b2b2b; }
   </style>
 </head>
 
@@ -156,6 +173,16 @@
     <canvas id="chartG"></canvas>
     <canvas id="chartC"></canvas>
     <canvas id="chart"></canvas>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="ghost" id="btnExportar">📥 Exportar</button>
+      <button class="ghost" id="btnImportar">📤 Importar</button>
+      <input
+          type="file"
+          id="archivoBackup"
+          accept=".json,application/json"
+          hidden
+      >
+    </div>
   </div>
   <script>
 
@@ -703,6 +730,7 @@
 
   drawChart();
   </script>
+  <script src="js/importExport.js"></script>
 </body>
 
 </html>

@@ -1024,7 +1024,7 @@
       t.estado === "corriendo" && t.restanteMs <= 10000 && t.restanteMs > 0
     );
 
-    if (t.estado === "corriendo") estadoEl.textContent = "En marcha";
+    if (t.estado === "corriendo") estadoEl.textContent = "Descanso";
     else if (t.estado === "pausado") estadoEl.textContent = "Pausado · quedan " + t.texto;
     else if (t.estado === "terminado") estadoEl.textContent = "¡Tiempo!";
     else estadoEl.textContent = "Listo";

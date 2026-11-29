@@ -547,7 +547,7 @@
   <header>
     <div class="kicker">Rutina GYM</div>
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <h1>Empuje,<span>Tirón y Piernas</span> - #name#</h1>
+      <h1>Empuje,Tirón y Piernas - #name#</h1>
       <a href="Dieta.html" class="enlace-limpio" style="font-size:30px;">&rArr;</a>
     </div>
   </header>
@@ -1028,73 +1028,6 @@
   });
 
 
-    /* reset history*/
-  document.querySelectorAll("#resetHistory").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      try {
-        const history = loadHistory();
-        if (!history[tab.getAttribute("data-id")]) { toast("No hay pesos guardados"); return; }
-        if (!confirm("¿Borrar historial de pesos?")) return;
-        delete history[tab.getAttribute("data-id")];
-        localStorage.setItem(HISTORY_WEIGHT, JSON.stringify(history));
-      } catch (err) { /* ignorar */ }
-      paintAll();
-      toast("Historial de pesos borrado");
-    });
-  });
-
-  document.querySelectorAll("#descanso").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.getElementById("hora").style.color = "red";
-      const palabras = tab.innerHTML.split(" ");
-      siguiente = new Date().setSeconds(new Date().getSeconds() + (palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1])));
-      crono && (crono.reiniciar());
-      if(tarjeta) {
-        tarjeta.style.display = "none";
-        tarjeta.innerHTML = "";
-      };
-
-      tarjeta = document.getElementById("tarjeta" + tab.getAttribute("data-id"));
-      tarjeta.style.display = "block";
-      tarjeta.innerHTML = '<div id="ring" class="ring-wrap">' +
-          '<svg class="ring" viewBox="0 0 260 260" aria-hidden="true">' +
-          '<defs>' +
-            '<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">' +
-              '<stop offset="0" stop-color="#4facfe"/>' +
-              '<stop offset="1" stop-color="#00f2fe"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<circle class="track" cx="130" cy="130" r="110"/>' +
-          '<circle class="bar" id="anillo" cx="130" cy="130" r="110"/>' +
-        '</svg>' +
-        '<div class="centro">' +
-           '<div class="tiempo" id="tiempo" role="timer" aria-live="off"></div>' +
-           '<div class="estado" id="estado" aria-live="polite">Listo</div>' +
-        '</div>';
-      
-      tiempo = document.getElementById("tiempo");
-      estadoEl = document.getElementById("estado");
-      anillo = document.getElementById("anillo");
-      anillo.style.strokeDasharray = CIRC.toFixed(2);
-
-      crono = crearCronometro({
-          segundos: 0,
-          alTick: pintar,
-          alCambiarEstado: function (estado) {
-            if (estado === "terminado") {
-              tarjeta.style.display = "none";
-              tarjeta.innerHTML = "";
-            }
-          }
-      });
-
-      crono.establecer(Number((palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1]))));
-      crono.iniciar();
-
-      toast(tab.innerHTML);
-    });
-  });
-
   /* sincroniza entre pestañas del mismo navegador */
   window.addEventListener("storage", function (e) {
     if (e.key === STORE_KEY) { store = readStore(); paintAll(); }
@@ -1204,7 +1137,73 @@
           drawChart(it.name , it.id);
         });
       });
-      paintAll();
+        document.querySelectorAll("#descanso").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            document.getElementById("hora").style.color = "red";
+            const palabras = tab.innerHTML.split(" ");
+            siguiente = new Date().setSeconds(new Date().getSeconds() + (palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1])));
+            crono && (crono.reiniciar());
+            if(tarjeta) {
+              tarjeta.style.display = "none";
+              tarjeta.innerHTML = "";
+            };
+
+            tarjeta = document.getElementById("tarjeta" + tab.getAttribute("data-id"));
+            tarjeta.style.display = "block";
+            tarjeta.innerHTML = '<div id="ring" class="ring-wrap">' +
+                '<svg class="ring" viewBox="0 0 260 260" aria-hidden="true">' +
+                '<defs>' +
+                  '<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">' +
+                    '<stop offset="0" stop-color="#4facfe"/>' +
+                    '<stop offset="1" stop-color="#00f2fe"/>' +
+                  '</linearGradient>' +
+                '</defs>' +
+                '<circle class="track" cx="130" cy="130" r="110"/>' +
+                '<circle class="bar" id="anillo" cx="130" cy="130" r="110"/>' +
+              '</svg>' +
+              '<div class="centro">' +
+                '<div class="tiempo" id="tiempo" role="timer" aria-live="off"></div>' +
+                '<div class="estado" id="estado" aria-live="polite">Listo</div>' +
+              '</div>';
+            
+            tiempo = document.getElementById("tiempo");
+            estadoEl = document.getElementById("estado");
+            anillo = document.getElementById("anillo");
+            anillo.style.strokeDasharray = CIRC.toFixed(2);
+
+            crono = crearCronometro({
+                segundos: 0,
+                alTick: pintar,
+                alCambiarEstado: function (estado) {
+                  if (estado === "terminado") {
+                    tarjeta.style.display = "none";
+                    tarjeta.innerHTML = "";
+                  }
+                }
+            });
+
+            crono.establecer(Number((palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1]))));
+            crono.iniciar();
+
+            toast(tab.innerHTML);
+          });
+        });
+
+        /* reset history*/
+        document.querySelectorAll("#resetHistory").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              try {
+                const history = loadHistory();
+                if (!history[tab.getAttribute("data-id")]) { toast("No hay pesos guardados"); return; }
+                if (!confirm("¿Borrar historial de pesos?")) return;
+                delete history[tab.getAttribute("data-id")];
+                localStorage.setItem(HISTORY_WEIGHT, JSON.stringify(history));
+              } catch (err) { /* ignorar */ }
+              paintAll();
+              toast("Historial de pesos borrado");
+            });
+          });
+        paintAll();
   }
   
 })();

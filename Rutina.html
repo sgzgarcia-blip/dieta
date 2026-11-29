@@ -826,6 +826,7 @@
   localStorage.setItem("dietaDatos", JSON.stringify(datos));
 
   document.querySelector('h1').textContent = document.querySelector('h1').textContent.replace("#name#", name);
+  updateURL(name);
 
   /* ---------- almacenamiento ---------- */
   function readStore() {
@@ -1086,6 +1087,10 @@
         },
         options: { responsive: true }
       });
+  }
+
+  function updateURL(name) {
+    window.history.pushState({}, '', `${window.location.pathname}?name=${name || ''}`);
   }
 
   window.onload = function() {

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="scroll-top.js"></script>
 <title>Ratio X / O · matriz 5 × 7</title>
 <style>
   :root {
@@ -456,6 +457,9 @@
     note: document.getElementById("note"),
     saveState: document.getElementById("save-state")
   };
+
+  var boton = iniciarBotonArriba({ umbral: 400, etiqueta: "&uarr;" });
+  boton.mostrar(); 
 
   /* ---------- utilidades ---------- */
   function pct(part, whole) {

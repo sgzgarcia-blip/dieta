@@ -553,40 +553,14 @@
   </header>
   <center><h1 id="hora" style="font-size: 78px; margin: 10px 0;"></h1></center>
   <center><h1 id="crono" style="display: none;font-size: 18px; margin: 10px 0;" ></h1></center>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-panel="p-torso" id="tab-torso">
-      Torso en Smith <span class="count" id="count-torso">0/8</span>
-    </button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="p-cuadriceps" id="tab-cuadriceps">
-      Cuádriceps <span class="count" id="count-cuadriceps">0/8</span>
-    </button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="p-espalda" id="tab-espalda">
-      Espalda e bíceps <span class="count" id="count-espalda">0/8</span>
-    </button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="p-gluteos" id="tab-gluteos">
-      Glúteos e Isquios <span class="count" id="count-gluteos">0/8</span>
-    </button>
-  </div>
-
+  <div id="tabs" class="tabs" role="tablist"></div>
   <div class="stats">
     <div class="stat"><div class="k">Registrados</div><div class="v" id="st-count">0 <small>/ 0</small></div></div>
     <div class="stat"><div class="k">Carga total</div><div class="v" id="st-total">0 <small>kg</small></div></div>
     <div class="stat"><div class="k">Media</div><div class="v" id="st-avg">— <small>kg</small></div></div>
     <div class="stat"><div class="k">Guardado</div><div class="v" id="st-time" style="font-size:13px;line-height:1.5;color:#8ba6b8">sin datos</div></div>
   </div>
-
-  <section class="panel active" id="p-torso" role="tabpanel" aria-labelledby="tab-torso">
-    <div class="cards" id="cards-torso"></div>
-  </section>
-  <section class="panel" id="p-cuadriceps" role="tabpanel" aria-labelledby="tab-cuadriceps">
-    <div class="cards" id="cards-cuadriceps"></div>
-  </section>
-  <section class="panel" id="p-espalda" role="tabpanel" aria-labelledby="tab-espalda">
-    <div class="cards" id="cards-espalda"></div>
-  </section>
-  <section class="panel" id="p-gluteos" role="tabpanel" aria-labelledby="tab-gluteos">
-    <div class="cards" id="cards-gluteos"></div>
-  </section>
+  <div id="sections"></div>
   <footer>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <button class="ghost" id="reset">Borrar todos los pesos</button>
@@ -1106,7 +1080,28 @@
 
   window.onload = function() {
       /* ---------- construcción de tarjetas ---------- */
-      DATA.forEach(function (group) {
+      DATA.forEach(function (group, index) {
+        //Create Tag
+        var tabs = document.getElementById("tabs");
+          var tab = document.createElement("button");
+          tab.className = "tab";
+          tab.id = group.id;
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-selected", index === 0 ? "true" : "false");
+          tab.setAttribute("data-panel", group.id);
+          tab.setAttribute("id", "tab-" + group.id);
+          tab.innerHTML = group.title + ' <span class="count" id="count-' + group.id + '">0/' + group.items.length + '</span>';
+        tabs.appendChild(tab);
+        //Create Sections
+        var sections = document.getElementById("sections");
+          var section = document.createElement("section");
+          section.className = "panel" + (index === 0 ? " active" : "");
+          section.id = group.id;
+          section.setAttribute("role", "tabpanel");
+          section.setAttribute("aria-labelledby", "tab-" + group.id);
+          section.innerHTML = '<div class="cards" id="cards-' + group.id + '"></div>';
+        sections.appendChild(section);
+
         var host = document.getElementById("cards-" + group.id);
 
         group.items.forEach(function (it) {

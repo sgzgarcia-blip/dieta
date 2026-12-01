@@ -1,49 +1,50 @@
 const DATA = [
     {
-      id: "torso",
-      title: "Torso en Smith",
+      id: "torso-a",
+      title: "Torso A · Tirón y bíceps",
       items: [
-        { id: "t-press-inclinado",  name: "Press inclinado Smith",       equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-press-militar",    name: "Press militar Smith",         equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-press-plano",      name: "Press plano Smith",           equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "t-elev-laterales",   name: "Elevaciones laterales",       equip: "Mancuerna", series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" },
-        { id: "t-apertura-maq",     name: "Apertura en máquina",         equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "t-apertura-trasera", name: "Apertura trasera máquina",    equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
+        { id: "h-dominadas",           name: "Dominadas en barra",              equip: "Barra",         series: "4 series", reps: "5–8 reps",            rir: "RIR 2", rest: "Descanso 2 min", note: "Si pasas de 8 reps, suma 2,5 kg entre los pies." },
+        { id: "h-jalon-neutro",        name: "Jalón al pecho, agarre neutro",   equip: "Polea",         series: "4 series", reps: "10–12 reps",          rir: "RIR 2", rest: "Descanso 2 min", note: "Baja en 2 s y lleva los codos al bolsillo sin echar atrás la lumbar." },
+        { id: "h-remo-mancuerna",      name: "Remo con mancuerna a una mano",   equip: "Mancuerna",     series: "4 series", reps: "12–15 reps / lado",   rir: "RIR 1", rest: "Descanso 60 s",  note: "Rodilla y mano en el banco; tira con el codo, no con la mano." },
+        { id: "h-apertura-posterior",  name: "Aperturas posteriores en polea",  equip: "Polea",         series: "3 series", reps: "15–20 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Polea a la altura de la cara; abre y aguanta 1 s." },
+        { id: "h-curl-martillo",       name: "Curl martillo alterno",           equip: "Mancuerna",     series: "3 series", reps: "12–15 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Baja en 3 s y no balancees el tronco para ayudar." },
+        { id: "h-elev-piernas",        name: "Elevación de piernas en barra",   equip: "Barra",         series: "3 series", reps: "8–12 reps",           rir: "RIR 1", rest: "Descanso 60 s",  note: "Escápulas activas; sube sin balanceo y baja lento." },
       ]
     },
     {
-      id: "cuadriceps",
-      title: "Cuádriceps",
+      id: "pierna-a",
+      title: "Pierna A · Cuádriceps y glúteo",
       items: [
-        { id: "c-aductores",        name: "Aductores",                   equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 60 s" },
-        { id: "c-sentadilla-hack",  name: "Sentadilla Hack",             equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "c-prensa-inc",       name: "Prensa Inclinada",            equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "c-pendulo",          name: "Péndulo",                     equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 2 min" },
-        { id: "c-extensiones-cuadr",name: "Extensiones de cuádriceps",   equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
+        { id: "h-goblet",              name: "Sentadilla goblet con KB",        equip: "Kettlebell",    series: "4 series", reps: "10–12 reps",          rir: "RIR 2", rest: "Descanso 2 min", note: "KB al pecho, 3 s de bajada, rodillas en línea con los pies." },
+        { id: "h-pm-rumano",           name: "Peso muerto rumano",              equip: "Mancuerna",     series: "4 series", reps: "12 reps",             rir: "RIR 2", rest: "Descanso 2 min", note: "2 × 10 kg: cadera atrás, espalda neutra, estira arriba." },
+        { id: "h-bulgara",             name: "Sentadilla búlgara",              equip: "Mancuerna",     series: "4 series", reps: "10–12 reps / pierna", rir: "RIR 1", rest: "Descanso 90 s",  note: "Pie trasero en el banco; tronco algo adelante si buscas glúteo." },
+        { id: "h-hip-thrust-banco",    name: "Empuje de cadera en banco",       equip: "Mancuerna",     series: "4 series", reps: "12–15 reps",          rir: "RIR 1", rest: "Descanso 90 s",  note: "Espalda alta en el banco, mentón al pecho, 2 s de apriete arriba." },
+        { id: "h-swing",               name: "Swing con kettlebell",            equip: "Kettlebell",    series: "4 series", reps: "15–20 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Es un tirón de cadera, no una sentadilla; brazos relajados." },
+        { id: "h-gemelos",             name: "Elevación de talones de pie",     equip: "Kettlebell",    series: "4 series", reps: "15–20 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Pausa 1 s arriba y estiramiento abajo; lastra con la KB." },
       ]
     },
     {
-      id: "espalda",
-      title: "Espalda y bíceps",
+      id: "torso-b",
+      title: "Torso B · Empuje, hombro y tríceps",
       items: [
-        { id: "e-dominadas",       name: "Dominadas",                     equip: "Peso corporal", series: "4 series", reps: "6–10 reps",  rir: "RIR 2", rest: "Descanso 3 min", note: "lastre" },
-        { id: "e-jalon",           name: "Jalón al pecho",                equip: "Polea",         series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 2 min" },
-        { id: "e-remo-sentado",    name: "Remo sentado en polea",         equip: "Polea",         series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 2 min" },
-        { id: "e-pullover",        name: "Pullover polea alta",           equip: "Polea",         series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" },
-        { id: "e-polea-unilateral",name: "Polea alta unilateral",         equip: "Polea",         series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "e-remo-t",          name: "Remo T en máquina",             equip: "Máquina",       series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" }
+        { id: "h-fondos-banco",        name: "Fondos en banco",                 equip: "Banco",         series: "4 series", reps: "6–10 reps",           rir: "RIR 2", rest: "Descanso 2 min", note: "Tronco vertical = tríceps; inclinado = pecho. Lastra con la KB si sobran reps." },
+        { id: "h-press-banca",         name: "Press de banca con mancuernas",   equip: "Mancuerna",     series: "4 series", reps: "10–12 reps",          rir: "RIR 2", rest: "Descanso 2 min", note: "3 s de bajada y 1 s de pausa abajo: así 10 kg rinden como 15." },
+        { id: "h-press-militar",       name: "Press militar sentado",           equip: "Mancuerna",     series: "3 series", reps: "10–12 reps",          rir: "RIR 1", rest: "Descanso 90 s",  note: "Codos algo adelantados, costillas abajo, no arquees la lumbar." },
+        { id: "h-elev-laterales",      name: "Elevaciones laterales",           equip: "Mancuerna",     series: "3 series", reps: "12–15 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Con 10 kg es fácil balancear: baja en 3 s y guía con el codo." },
+        { id: "h-ext-triceps",         name: "Extensión de tríceps en polea",   equip: "Polea",         series: "3 series", reps: "12–15 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Codos pegados al cuerpo; bloquea 1 s abajo sin mover los hombros." },
+        { id: "h-flexiones-estrechas", name: "Flexiones con agarre estrecho",   equip: "Peso corporal", series: "3 series", reps: "al fallo −2",         rir: "RIR 0", rest: "Descanso 60 s",  note: "Codos a 45° y cuerpo en tabla; deja 2 reps en recámara." },
       ]
     },
-        {
-      id: "gluteos",
-      title: "Glúteos e Isquios",
+    {
+      id: "pierna-b",
+      title: "Pierna B · Femoral, glúteo y core",
       items: [
-        { id: "g-sentadilla",       name: "Sentadilla Smith",            equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "g-sentadilla-bul",   name: "Sentadilla búlgara Smith",    equip: "Smith",     series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 3 min" },
-        { id: "g-hip-thrust",       name: "Hip Thrust",                  equip: "Máquina",   series: "4 series", reps: "8–12 reps",  rir: "RIR 2", rest: "Descanso 90 s" },
-        { id: "g-peso-muerto-ru",   name: "Peso Muerto Rumano",          equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "g-curl-femoral",     name: "Curl femoral",                equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 90 s" },
-        { id: "g-gluteos",          name: "Glúteos",                     equip: "Máquina",   series: "4 series", reps: "12–15 reps", rir: "RIR 1", rest: "Descanso 60 s" }
+        { id: "h-pm-unipodal",         name: "Peso muerto a una pierna con KB", equip: "Kettlebell",    series: "4 series", reps: "8–10 reps / pierna",  rir: "RIR 2", rest: "Descanso 2 min", note: "KB en la mano contraria a la pierna de apoyo; cadera atrás." },
+        { id: "h-zancada-atras",       name: "Zancada hacia atrás",             equip: "Mancuerna",     series: "4 series", reps: "10–12 reps / pierna", rir: "RIR 2", rest: "Descanso 2 min", note: "Paso largo, rodilla trasera al suelo, empuja con el talón delantero." },
+        { id: "h-sumo",                name: "Sentadilla sumo con KB",          equip: "Kettlebell",    series: "4 series", reps: "12–15 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "Pies anchos y puntas afuera; la KB cuelga entre las piernas." },
+        { id: "h-puente-gluteos",      name: "Puente de glúteos",               equip: "Mancuerna",     series: "3 series", reps: "15–20 reps",          rir: "RIR 1", rest: "Descanso 60 s",  note: "A una pierna o con mancuerna en la cadera; 2 s arriba." },
+        { id: "h-plancha",             name: "Plancha frontal",                 equip: "Peso corporal", series: "3 series", reps: "40–60 s",             rir: "—",     rest: "Descanso 60 s",  note: "Glúteos y abdomen apretados; cadera sin subir ni hundirse." },
+        { id: "h-hollow",              name: "Hollow hold",                     equip: "Peso corporal", series: "3 series", reps: "20–30 s",             rir: "—",     rest: "Descanso 60 s",  note: "Lumbar pegada al suelo; si molesta, flexiona las rodillas." },
       ]
     },
 ];

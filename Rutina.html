@@ -547,7 +547,7 @@
   <header>
     <div class="kicker">Rutina GYM</div>
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <h1>Empuje,Tirón y Piernas - #name#</h1>
+      <h1>Empuje,<span>Tirón y Piernas</span> - #name#</h1>
       <a href="Dieta.html" class="enlace-limpio" style="font-size:30px;">&rArr;</a>
     </div>
   </header>
@@ -1116,11 +1116,11 @@
           card.className = "card";
           card.dataset.id = it.id;
 
-          var opts = '';
-          for (var w = MAX; w >= MIN; w -= STEP) {
+          var opts = '<option value="">—</option>';
+          for (var w = MIN; w <= MAX; w += STEP) {
             opts += '<option value="' + w + '">' + w + " kg</option>";
           }
-          opts += '<option value="">—</option>';
+          
           card.innerHTML =
             '<div class="card-top">' +
               '<span class="pill">' + it.equip + "</span>" +

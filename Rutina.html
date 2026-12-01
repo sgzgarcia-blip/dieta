@@ -990,15 +990,6 @@
     }
   }, true);
 
-  /* pestañas */
-  document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-      tab.setAttribute("aria-selected", "true");
-      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
-      document.getElementById(tab.dataset.panel).classList.add("active");
-    });
-  });
 
   /* reset */
   document.getElementById("reset").addEventListener("click", function () {
@@ -1092,6 +1083,15 @@
           tab.setAttribute("id", "tab-" + group.id);
           tab.innerHTML = group.title + ' <span class="count" id="count-' + group.id + '">0/' + group.items.length + '</span>';
         tabs.appendChild(tab);
+          /* pestañas */
+          document.querySelectorAll(".tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+              tab.setAttribute("aria-selected", "true");
+              document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+              document.getElementById(tab.dataset.panel).classList.add("active");
+            });
+          });
         //Create Sections
         var sections = document.getElementById("sections");
           var section = document.createElement("section");

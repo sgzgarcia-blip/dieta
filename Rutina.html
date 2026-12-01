@@ -1150,7 +1150,7 @@
         document.querySelectorAll("#descanso").forEach(function (tab) {
           tab.addEventListener("click", function () {
             document.getElementById("hora").style.color = "red";
-            const palabras = tab.innerHTML.split(" ");
+            const palabras = tab.textContent.split(" ");
             siguiente = new Date().setSeconds(new Date().getSeconds() + (palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1])));
             crono && (crono.reiniciar());
             if(tarjeta) {
@@ -1195,7 +1195,7 @@
             crono.establecer(Number((palabras[2] === 'min' ? parseInt(palabras[1]) * 60 : parseInt(palabras[1]))));
             crono.iniciar();
 
-            toast(tab.innerHTML);
+            toast(tab.textContent);
           });
         });
 

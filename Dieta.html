@@ -8,7 +8,7 @@
   <script src="js/chart.js"></script>
   <script src="js/scroll-top.js"></script>
   <style>
-      :root {
+    :root {
         --bg: #08131c;
         --bg-2: #0b1a26;
         --card: #0f2231;
@@ -69,7 +69,13 @@
       border: 2px solid #e01919;
     }
 
-
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), #7ef0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
     button {
       background: #2c7be5;
       color: #fff;
@@ -140,7 +146,7 @@
 
 <body>
   <div class="container">
-    <div style="display:flex;align-items:center;justify-content:space-between;"><a href="Rutina.html" class="enlace-limpio" style="font-size:30px;">&lArr;</a><h1>🍽 Dieta - #name#</h1></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;"><a href="Rutina.html" class="enlace-limpio" style="font-size:30px;">&lArr;</a><h1>🍽 <span>Dieta</span> - <kbd>#name#</kbd></h1></div>
     <form id="form">
       <select class="g0" id="sexo" onchange="seleccionarOpcion(this.value)" title="Sexo">
         <option value="hombre">Hombre</option>
@@ -237,7 +243,7 @@
     var botonSubir = iniciarBotonArriba({ umbral: 50, etiqueta: "&uarr;" });
     botonSubir.mostrar(); 
 
-    document.querySelector('h1').textContent = document.querySelector('h1').textContent.replace("#name#", name);
+    document.querySelector('kbd').textContent = document.querySelector('kbd').textContent.replace("#name#", name);
 
     seleccionarOpcion(sexoEl.value);
 

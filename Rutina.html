@@ -543,11 +543,10 @@
 </head>
 <body>
 <div class="wrap">
-
   <header>
     <div class="kicker">Rutina GYM</div>
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <h1>Empuje,<span>Tirón y Piernas</span> - #name#</h1>
+      <h1>Empuje,<span>Tirón y Piernas</span> - <kbd>#name#</kbd></h1>
       <a href="Dieta.html" class="enlace-limpio" style="font-size:30px;">&rArr;</a>
     </div>
   </header>
@@ -810,7 +809,7 @@
   datos["name"] = name;
   localStorage.setItem("dietaDatos", JSON.stringify(datos));
 
-  document.querySelector('h1').textContent = document.querySelector('h1').textContent.replace("#name#", name);
+  document.querySelector('kbd').textContent = document.querySelector('kbd').textContent.replace("#name#", name);
   updateURL(name);
 
   /* ---------- almacenamiento ---------- */

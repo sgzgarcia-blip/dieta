@@ -1144,10 +1144,10 @@
             '<section id="tarjeta' + it.id + '" style="display: none;"></section>' +
             '<canvas id="' + it.id + '"></canvas>' +
             '<button class="ghost" id="resetHistory" data-id="' + it.id + '">Borrar historico de pesos</button>';
-          host.appendChild(card);
-          drawChart(it.name , it.id);
+            host.appendChild(card);
+            drawChart(it.name , it.id);
+          });
         });
-      });
         document.querySelectorAll("#descanso").forEach(function (tab) {
           tab.addEventListener("click", function () {
             document.getElementById("hora").style.color = "red";

@@ -179,7 +179,9 @@
     <canvas id="chartG"></canvas>
     <canvas id="chartC"></canvas>
     <canvas id="chart"></canvas>
+    <br/>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="ghost" id="reset">&#8634; Reset</button>
       <button class="ghost" id="btnExportar">📥 Exportar</button>
       <button class="ghost" id="btnImportar">📤 Importar</button>
       <input
@@ -238,7 +240,7 @@
     const ctx = document.getElementById("chart");
     const boton = form.querySelector(".btn-loader");
     const spinner = boton.querySelector(".spinner");
-    let chartG,chartC,chart,antGCorporal, antPeso;
+    let chartG,chartC,chart,antGCorporal = 0, antPeso = 0;
 
     var botonSubir = iniciarBotonArriba({ umbral: 50, etiqueta: "&uarr;" });
     botonSubir.mostrar(); 
@@ -260,6 +262,20 @@
       history.push(data);
       localStorage.setItem("history", JSON.stringify(history.slice(-10)));
     };
+
+    document.getElementById("reset").addEventListener("click", function () {
+      if (!Object.keys(loadHistory()).length) return;
+      if (!confirm("¿Borrar datos guardados?")) return;
+      try {
+        localStorage.removeItem("history");
+        localStorage.removeItem("dietaDatos");
+      } catch (err) { /* ignorar */ }
+      document.querySelector("#form")?.reset();
+      document.querySelector("#resultado").innerHTML = "";
+      document.querySelector("#chartG")?.remove();
+      document.querySelector("#chartC")?.remove();
+      document.querySelector("#chart")?.remove();
+    });
 
     function init()  {
       loaderOn();
@@ -653,8 +669,8 @@
   }
 
   function ajustePorGrasa({
-  pesoAnterior = 0,
-  grasaAnterior = 0,
+  pesoAnterior,
+  grasaAnterior,
   pesoActual,
   grasaActual,
   kcalActuales

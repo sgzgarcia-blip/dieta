@@ -567,8 +567,8 @@
       return Math.floor(Math.random() * max);
     }
 
-    function updateURL(name) {
-      window.history.pushState({}, '', `${window.location.pathname}?name=${name || ''}`);
+    function updateURL() {
+      window.history.pushState({}, '', `${window.location.pathname}`);
     }
 
     function addOptionTipoD() {
@@ -734,7 +734,7 @@
 
       const d = JSON.parse(datos);
       //Añadir un nuevo parámetro (ej. "name=")
-      updateURL(d.name);
+      updateURL();
       sexoEl.value = d.sexo;
       seleccionarOpcion(d.sexo);
       edadEl.value = d.edad;

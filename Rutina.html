@@ -811,7 +811,7 @@
   localStorage.setItem("rutinaDatos", JSON.stringify(datos));
 
   document.querySelector('kbd').textContent = document.querySelector('kbd').textContent.replace("#name#", name);
-  updateURL(name);
+  updateURL();
 
   /* ---------- almacenamiento ---------- */
   function readStore() {
@@ -1065,8 +1065,8 @@
       });
   }
 
-  function updateURL(name) {
-    window.history.pushState({}, '', `${window.location.pathname}?name=${name || ''}`);
+  function updateURL() {
+    window.history.pushState({}, '', `${window.location.pathname}`);
   }
 
   window.onload = function() {

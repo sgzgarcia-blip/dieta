@@ -208,6 +208,9 @@
     script.async = false;
     document.head.appendChild(script);
 
+    datos["name"] = name;
+    localStorage.setItem("dietaDatos", JSON.stringify(datos));
+
     const icons = {
       "Desayuno": `🌅`,
       "Media mañana": `🕙`,

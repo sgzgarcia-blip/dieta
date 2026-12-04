@@ -199,6 +199,8 @@
     let name = "Default";
     if (datos) {
       name = JSON.parse(datos).name;
+    } else {
+      datos = {};
     }
     const params = new URLSearchParams(location.search);
     name = params.get("name")?.trim() || name;

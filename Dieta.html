@@ -195,10 +195,11 @@
   </div>
   <script>
 
-    const datos = localStorage.getItem("dietaDatos");
     let name = "Default";
+    const datos = localStorage.getItem("dietaDatos");
     if (datos) {
-      name = JSON.parse(datos).name;
+        datos = JSON.parse(datos);
+      name = datos.name;
     } else {
       datos = {};
     }

@@ -791,8 +791,8 @@
   var boton = iniciarBotonArriba({ umbral: 50, etiqueta: "&uarr;" });
   boton.mostrar(); 
 
-  var datos = localStorage.getItem("dietaDatos");
   let name = "Default";
+  var datos = localStorage.getItem("dietaDatos");
   if (datos) {
     datos = JSON.parse(datos);
     name = datos.name;

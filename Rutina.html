@@ -568,7 +568,7 @@
       <input
           type="file"
           id="archivoBackup"
-          data-id="rutinaDatos,rutinaPesos.v1.updated,rutinaPesos.v2.history,rutinaPesos.v1,historyPeso"
+          data-id="dietaDatos,rutinaPesos.v1.updated,rutinaPesos.v2.history,rutinaPesos.v1,historyPeso"
           accept=".json,application/json"
           hidden
       >
@@ -791,7 +791,7 @@
   var boton = iniciarBotonArriba({ umbral: 50, etiqueta: "&uarr;" });
   boton.mostrar(); 
 
-  var datos = localStorage.getItem("rutinaDatos");
+  var datos = localStorage.getItem("dietaDatos");
   let name = "Default";
   if (datos) {
     datos = JSON.parse(datos);
@@ -808,7 +808,7 @@
   document.head.appendChild(script);
 
   datos["name"] = name;
-  localStorage.setItem("rutinaDatos", JSON.stringify(datos));
+  localStorage.setItem("dietaDatos", JSON.stringify(datos));
 
   document.querySelector('kbd').textContent = document.querySelector('kbd').textContent.replace("#name#", name);
   updateURL();

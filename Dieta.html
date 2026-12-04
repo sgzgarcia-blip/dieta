@@ -196,7 +196,7 @@
   <script>
 
     let name = "Default";
-    const datos = localStorage.getItem("dietaDatos");
+    var datos = localStorage.getItem("dietaDatos");
     if (datos) {
       datos = JSON.parse(datos);
       name = datos.name;

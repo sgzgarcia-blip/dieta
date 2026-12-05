@@ -25,7 +25,7 @@
 
         const enlace = document.createElement("a");
         enlace.href = url;
-        enlace.download = `backup_migestorfitness_${new Date().toISOString().slice(0,10)}.json`;
+        enlace.download = `${new Date().toISOString().slice(0,10)}_migestorfitness.json`;
 
         enlace.click();
 

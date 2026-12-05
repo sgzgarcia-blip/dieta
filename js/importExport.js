@@ -88,7 +88,7 @@
                 const dataId = document.getElementById("archivoBackup").getAttribute("data-id").split(",");
 
                 for (const [clave, valor] of Object.entries(backup.datos)) {
-                    dataId.includes(clave)?localStorage.setItem(clave, valor):localStorage.setItem(clave, JSON.parse(actual)[clave] || valor);
+                    dataId.includes(clave)?localStorage.setItem(clave, valor):localStorage.setItem(clave, JSON.parse(actual)[clave]);
                 }
             } catch (error) {
                 localStorage.clear();

@@ -53,7 +53,46 @@ const DATA = [
 ];
 
 
-const alimentos = {      
+const alimentos = {
+    "Dieta Inversa": {
+        "img": "img/dieta-inversa.jpg",
+        "dia": {
+            "Desayuno": [
+                { "nombre": "Avena", "kcal": 372, "proteina": 14, "carbs": 59, "grasa": 7, "gramos": 50 },
+                { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 30 },
+                { "nombre": "Pasas siltanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1, "gramos": 15 },
+                { "nombre": "Miel", "kcal": 304, "proteina": 0.3, "carbs": 82, "grasa": 0, "gramos": 10 },
+                { "nombre": "Crema de cacahuetes", "kcal": 683, "proteina": 31.9, "carbs": 10.1, "grasa": 55.6 },
+                { "nombre": "Café", "kcal": 2, "proteina": 6, "carbs": 4.6, "grasa": 0.2, "gramos": 120 }
+            ],
+            "Media mañana": [
+                { "nombre": "Barrita de proteína", "kcal": 376, "proteina": 50, "carbs": 23, "grasa": 13, "gramos": 45 }
+            ],
+            "Comida": [
+                { "nombre": "Quinoa", "kcal": 389, "proteina": 14, "carbs": 66.5, "grasa": 6.1, "gramos": 30 },
+                { "nombre": "Arroz", "kcal": 350, "proteina": 7.6, "carbs": 72, "grasa": 2.8, "gramos": 40 },
+                { "nombre": "Pollo o Pavo", "kcal": 120, "proteina": 24, "carbs": 0, "grasa": 2, "gramos": 200 }
+            ],
+            "Merienda": [
+                { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 25 },
+                { "nombre": "Crema de arroz", "kcal": 384, "proteina": 8, "carbs": 85, "grasa": 1, "gramos": 40 },
+                { "nombre": "Cacahuetes en polvo", "kcal": 470, "proteina": 47, "carbs": 32.1, "grasa": 14 }
+            ],
+            "Cena": [
+                { "nombre": "Tortilla claras", "kcal": 42, "proteina": 11, "carbs": 0.5, "grasa": 0.5, "gramos": 250 },
+                { "nombre": "Queso batido", "kcal": 54, "proteina": 8.5, "carbs": 4.9, "grasa": 0.5, "gramos": 200 },
+                { "nombre": "Cacahuetes en polvo", "kcal": 470, "proteina": 47, "carbs": 32.1, "grasa": 14 },
+                { "nombre": "Miel", "kcal": 304, "proteina": 0.3, "carbs": 82, "grasa": 0, "gramos": 10 }
+            ]
+        },
+        "suplementos": {
+            "Creatina_Monohidrato": "5g",
+            "Beta_Alanina": "3-6g",
+            "L-Citrulina_Malato": "6-8g",
+            "Omega-3": "EPA350-DHA250mg",
+            "Magnesio": "200-400mg noche"
+        }
+    },      
     "Dieta Santi A": {
         "dia": {
             "Desayuno": [

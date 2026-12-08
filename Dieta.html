@@ -380,6 +380,7 @@
     <hr></pre>
     <h4>Dieta:</h4><pre>
     \t${diet}
+    \t${alimentos[tipoD]["img"] ? `<img src="${alimentos[tipoD]["img"]}" alt="${alimentos[tipoD]["img"]}" style="width: 100%;height: 100vh;object-fit:contain;display:block;">` : ""}
     <hr>
     💊 <b>Suplementos</b>
     \t${pintaJSON(alimentos[tipoD]["suplementos"])}

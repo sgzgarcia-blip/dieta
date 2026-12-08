@@ -60,9 +60,9 @@ const alimentos = {
             "Desayuno": [
                 { "nombre": "Avena", "kcal": 372, "proteina": 14, "carbs": 59, "grasa": 7, "gramos": 50 },
                 { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 30 },
-                { "nombre": "Pasas siltanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1, "gramos": 15 },
+                { "nombre": "Leche calcio semi", "kcal": 51, "proteina": 3.9, "carbs": 5.2, "grasa": 1.6 },
+                { "nombre": "Pasas sultanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1, "gramos": 15 },
                 { "nombre": "Miel", "kcal": 304, "proteina": 0.3, "carbs": 82, "grasa": 0, "gramos": 10 },
-                { "nombre": "Crema de cacahuetes", "kcal": 683, "proteina": 31.9, "carbs": 10.1, "grasa": 55.6 },
                 { "nombre": "Café", "kcal": 2, "proteina": 6, "carbs": 4.6, "grasa": 0.2, "gramos": 120 }
             ],
             "Media mañana": [
@@ -70,7 +70,7 @@ const alimentos = {
             ],
             "Comida": [
                 { "nombre": "Quinoa", "kcal": 389, "proteina": 14, "carbs": 66.5, "grasa": 6.1, "gramos": 30 },
-                { "nombre": "Arroz", "kcal": 350, "proteina": 7.6, "carbs": 72, "grasa": 2.8, "gramos": 40 },
+                { "nombre": "Arroz", "kcal": 350, "proteina": 7.6, "carbs": 72, "grasa": 2.8, "gramos": 70 },
                 { "nombre": "Pollo o Pavo", "kcal": 120, "proteina": 24, "carbs": 0, "grasa": 2, "gramos": 200 }
             ],
             "Merienda": [

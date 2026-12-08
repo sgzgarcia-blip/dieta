@@ -82,7 +82,7 @@ const alimentos = {
                 { "nombre": "Tortilla claras", "kcal": 42, "proteina": 11, "carbs": 0.5, "grasa": 0.5, "gramos": 250 },
                 { "nombre": "Queso batido", "kcal": 54, "proteina": 8.5, "carbs": 4.9, "grasa": 0.5, "gramos": 200 },
                 { "nombre": "Cacahuetes en polvo", "kcal": 470, "proteina": 47, "carbs": 32.1, "grasa": 14 },
-                { "nombre": "Pasas siltanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1, "gramos": 15 },
+                { "nombre": "Pasas sultanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1, "gramos": 15 },
                 { "nombre": "Miel", "kcal": 304, "proteina": 0.3, "carbs": 82, "grasa": 0, "gramos": 10 }
             ]
         },

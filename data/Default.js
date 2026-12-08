@@ -300,6 +300,7 @@ const alimentos = {
         }
     },
     "Dieta Kathy A": {
+      "img": "img/alimentos_saludabled.jpg",
       "dia": {
         "Desayuno": [
           { "nombre": "Tortilla claras", "kcal": 42, "proteina": 11, "carbs": 0.5, "grasa": 0.5, "gramos": 220},

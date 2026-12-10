@@ -75,15 +75,14 @@ const alimentos = {
                 { "nombre": "Arroz", "kcal": 350, "proteina": 7.6, "carbs": 72, "grasa": 2.8, "gramos": 70 },
                 { "nombre": "Pollo o Pavo", "kcal": 120, "proteina": 24, "carbs": 0, "grasa": 2, "gramos": 200 }
             ],
-            "Merienda": [
-                { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 25 },
-                { "nombre": "Crema de arroz", "kcal": 384, "proteina": 8, "carbs": 85, "grasa": 1, "gramos": 40 },
-                { "nombre": "Pasas sultanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1 },
-            ],
             "Cena": [
                 { "nombre": "Tortilla claras", "kcal": 42, "proteina": 11, "carbs": 0.5, "grasa": 0.5, "gramos": 320 },
+                { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 15 },
+                { "nombre": "Crema de arroz", "kcal": 384, "proteina": 8, "carbs": 85, "grasa": 1, "gramos": 15 }
+            ],
+            "Recena": [
                 { "nombre": "Queso batido/cottage", "kcal": 54, "proteina": 8.5, "carbs": 4.9, "grasa": 0.5, "gramos": 200 },
-                { "nombre": "Cacahuetes en polvo", "kcal": 470, "proteina": 47, "carbs": 32.1, "grasa": 14, "gramos": 10  },
+                { "nombre": "Cacahuetes en polvo", "kcal": 470, "proteina": 47, "carbs": 32.1, "grasa": 14, "gramos": 15  },
                 { "nombre": "Pasas sultanas", "kcal": 291, "proteina": 2.5, "carbs": 66, "grasa": 1.1 },
                 { "nombre": "Miel", "kcal": 304, "proteina": 0.3, "carbs": 82, "grasa": 0, "gramos": 5 }
             ]

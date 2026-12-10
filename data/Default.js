@@ -78,7 +78,7 @@ const alimentos = {
             "Cena": [
                 { "nombre": "Tortilla claras", "kcal": 42, "proteina": 11, "carbs": 0.5, "grasa": 0.5, "gramos": 320 },
                 { "nombre": "Proteína de suero", "kcal": 42, "proteina": 78, "carbs": 3.4, "grasa": 8.5, "gramos": 15 },
-                { "nombre": "Crema de arroz", "kcal": 384, "proteina": 8, "carbs": 85, "grasa": 1, "gramos": 15 }
+                { "nombre": "Crema de arroz", "kcal": 384, "proteina": 8, "carbs": 85, "grasa": 1, "gramos": 25 }
             ],
             "Recena": [
                 { "nombre": "Queso batido/cottage", "kcal": 54, "proteina": 8.5, "carbs": 4.9, "grasa": 0.5, "gramos": 200 },
